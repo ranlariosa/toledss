@@ -1,0 +1,377 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="icon" sizes="32x32" type="image/png" href="https://i.pinimg.com/474x/f9/94/6e/f9946eb5d27ce5b8a1124c132d987cbb.jpg">
+
+    <title>niks ko♡</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #FFE4EC;
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            font-family: 'Quicksand', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* FLOATING BACKGROUND HEARTS */
+        .floating-hearts {
+            position: fixed;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .floating-hearts span {
+            position: absolute;
+            bottom: -60px;
+            color: #E88BAA;
+            opacity: 0.55;
+            animation: floatUp linear infinite;
+        }
+
+        .floating-hearts span:nth-child(1) {
+            left: 5%;
+            font-size: 25px;
+            animation-duration: 9s;
+        }
+
+        .floating-hearts span:nth-child(2) {
+            left: 15%;
+            font-size: 40px;
+            animation-duration: 12s;
+            animation-delay: 2s;
+        }
+
+        .floating-hearts span:nth-child(3) {
+            left: 25%;
+            font-size: 20px;
+            animation-duration: 8s;
+            animation-delay: 4s;
+        }
+
+        .floating-hearts span:nth-child(4) {
+            left: 38%;
+            font-size: 35px;
+            animation-duration: 11s;
+            animation-delay: 1s;
+        }
+
+        .floating-hearts span:nth-child(5) {
+            left: 50%;
+            font-size: 22px;
+            animation-duration: 10s;
+            animation-delay: 3s;
+        }
+
+        .floating-hearts span:nth-child(6) {
+            left: 62%;
+            font-size: 45px;
+            animation-duration: 10s;
+            animation-delay: 5s;
+        }
+
+        .floating-hearts span:nth-child(7) {
+            left: 73%;
+            font-size: 25px;
+            animation-duration: 9s;
+            animation-delay: 2s;
+        }
+
+        .floating-hearts span:nth-child(8) {
+            left: 85%;
+            font-size: 38px;
+            animation-duration: 10s;
+            animation-delay: 4s;
+        }
+
+        .floating-hearts span:nth-child(9) {
+            left: 95%;
+            font-size: 20px;
+            animation-duration: 8s;
+            animation-delay: 1s;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0;
+            }
+
+            20% {
+                opacity: 0.6;
+            }
+
+            80% {
+                opacity: 0.6;
+            }
+
+            100% {
+                transform: translateY(-115vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* MAIN CONTENT */
+        #start, .letter, .heart {
+            position: relative;
+            z-index: 1;
+        }
+
+        h1, h2 {
+            font-family: 'Pacifico', cursive;
+            color: #D66A91;
+        }
+
+        .envelope {
+            font-size: 100px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .envelope:hover {
+            transform: scale(1.15);
+        }
+
+        .letter {
+            display: none;
+            background: #FFF8FA;
+            padding: 30px;
+            margin: 20px;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px #e8a5bb;
+            max-width: 800px;
+            animation: appear 0.8s ease;
+        }
+
+        p {
+            color: #9E526D;
+            line-height: 1.8;
+        }
+
+        button {
+            background: #E88BAA;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-size: 16px;
+            cursor: pointer;
+            font-family: 'Quicksand', sans-serif;
+        }
+
+        button:hover {
+            background: #D66A91;
+            transform: scale(1.05);
+        }
+
+        /* FINAL HEART */
+        .heart {
+            display: none;
+            background: #FFF8FA;
+            padding: 60px 30px;
+            margin: 20px;
+            border-radius: 20px;
+            max-width: 350px;
+            box-shadow: 0 5px 20px #e8a5bb;
+            animation: boom 0.7s ease;
+        }
+
+        @keyframes boom {
+            0% {
+                transform: scale(0);
+                opacity: 0;
+            }
+
+            60% {
+                transform: scale(1.2);
+                opacity: 1;
+            }
+
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+.static-decor {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.static-decor span {
+    position: absolute;
+}
+
+.flower1 {
+    top: 25px;
+    left: 30px;
+    font-size: 45px;
+}
+
+.flower2 {
+    bottom: 25px;
+    right: 30px;
+    font-size: 40px;
+}
+
+.ribbon1 {
+    top: 35px;
+    right: 45px;
+    font-size: 38px;
+}
+
+.ribbon2 {
+    bottom: 35px;
+    left: 45px;
+    font-size: 38px;
+}
+
+.sparkle1 {
+    top: 35%;
+    left: 8%;
+    font-size: 35px;
+    color: #D66A91;
+}
+
+.sparkle2 {
+    top: 65%;
+    right: 9%;
+    font-size: 35px;
+    color: #E88BAA;
+}
+
+.sparkle3 {
+    bottom: 15%;
+    left: 20%;
+    font-size: 25px;
+    color: #D66A91;
+}
+
+/* Keep your letter above the decorations */
+#start, .letter, .heart {
+    position: relative;
+    z-index: 1;
+}
+
+    </style>
+</head>
+
+<body>
+
+<div class="static-decor">
+    <span class="flower flower1">🌸</span>
+    <span class="flower flower2">🌷</span>
+    <span class="ribbon ribbon1">🎀</span>
+    <span class="ribbon ribbon2">🎀</span>
+    <span class="sparkle sparkle1">✧</span>
+    <span class="sparkle sparkle2">♡</span>
+    <span class="sparkle sparkle3">✦</span>
+</div>
+
+
+    <!-- FLOATING HEART BACKGROUND -->
+    <div class="floating-hearts">
+        <span>♥</span>
+        <span>♡</span>
+        <span>♥</span>
+        <span>♡</span>
+        <span>♥</span>
+        <span>♡</span>
+        <span>♥</span>
+        <span>♡</span>
+        <span>♥</span>
+    </div>
+
+    <div id="start">
+        <h1>♡ hai ♡</h1>
+        <h1> >///< </h1>
+        <h2> a simple message for my bebi</h2>
+        <div class="envelope" onclick="openLetter()">💌</div>
+        <p>Click the envelope :P</p>
+        <p>this is just a simple web i made for you, kahit sobrang simple lang neto baby, it's special pa rin kasi it's for you:) </p>
+    </div>
+
+    <div class="letter" id="letter">
+        <h2>Dear Bebi,</h2>
+
+        <p>
+            Hi, bebi ko, my cutie baby, niks ko, and lovey ko. I want to always remind you how much I love you. Bebi, palagi mo pong tatandaan na nandito lang po ako palagi, ha?
+            I'll always be here for you on our happy days, bad days, confused days, no mood days, and many more.
+        </p>
+
+        <p>
+            I love you always, in all ways. Thank you, baby, kasi syempre, ikaw na 'yan e :P. I really appreciate you so much tulad nalang sa pag-uunawa sa'kin, sa pagkakausap sa'kin,
+            at sa mga bagay na ginagawa mo to make me feel loved. I see you; I feel you. I know you're trying, baby ko; you're so strong, pero kapag sasandal ka sa'kin,
+            hindi mo kailangan laging maging strong ha? You can be weak with me, niks ko. Sana sa kapag kaya na natin, ikaw at ako pa rin.
+        </p>
+
+        <p>
+           At sa mga susunod na mga araw, sana walang magbago. Alam kong mahirap, beb, pero sana kayanin natin nang magkasama. Bebi, gusto kitang kasama palagi, kung ano mang mangyari sa future, lovey, kakayanin natin ha? 
+        </p>
+
+         <p>
+           Alam mo po minsan, nagooverthink ako na pa'no kaya kung may mas better kang mahanap, yung kaya ikaw sabayan sa kung ano, pa'no ako?;< Minsan, napapaisip ako nang ganon kasi alam ko namang hindi ako yung tipong nakakaya ikaw lagi sabayan, hindi ako laging nakakapag sabi ng mga sumasagabal sa'kin, ni hindi ko rin minsan kayang aminin mga gusto kong sabihin:(
+        </p>
+
+         <p>
+           Bebi, nasasaktan ako kapag naiisip kong wala namang tayo pero I understand you pa rin naman po^^. Mag-aantay ako hanggang sa makakaya ko, basta ikaw, beb. Nandito lang ako palagi, malayo man o malapit, may matatakbuhan pa rin ikaw sa'kin. 
+        </p>
+
+          <p>
+           I'm sorry po sa mga nagagawa kong nakakasakit sa'yo bebi, make me realize my mistakes to improve myself, i'll be better.
+        </p>
+
+        
+
+        <p>I love you, niks ko ♡</p>
+
+        <button onclick="showHeart()">click ♥</button>
+    </div>
+
+    <div class="heart" id="heart">
+        ❤️
+        <h1>Mahal na Mahal kita</h1>
+        <p>Sending all my love to you, beb ♡</p>
+        <p>Let's improve together, bebi.</p>
+    </div>
+
+    <script>
+        function openLetter() {
+            document.getElementById("start").style.display = "none";
+            document.getElementById("letter").style.display = "block";
+        }
+
+        function showHeart() {
+            document.getElementById("letter").style.display = "none";
+            document.getElementById("heart").style.display = "block";
+        }
+    </script>
+
+</body>
+</html>
