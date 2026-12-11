@@ -1,0 +1,185 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="icon" sizes="32x32" type="image/png"
+    href="https://i.pinimg.com/474x/f9/94/6e/f9946eb5d27ce5b8a1124c132d987cbb.jpg">
+
+    <title>toledo</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #FFE4EC;
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            font-family: 'Quicksand', sans-serif;
+            overflow: hidden;
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            padding: 20px;
+        }
+
+        h1 {
+            font-family: 'Pacifico', cursive;
+            color: #D66A91;
+            font-size: 55px;
+            margin-bottom: 10px;
+        }
+
+        .heart {
+            color: #E88BAA;
+            font-size: 30px;
+            margin-bottom: 25px;
+        }
+
+        p {
+            color: #9E526D;
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 30px;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            margin-top: 25px;
+            position: relative;
+            isolation: isolate;
+        }
+
+        .button {
+            font-family: 'Quicksand', sans-serif;
+            background-color: #E88BAA;
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 30px;
+            font-size: 17px;
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+            transition: 0.3s ease;
+            white-space: nowrap;
+        }
+
+        #yesBtn {
+            position: relative;
+            z-index: 20;
+            transform: scale(1);
+            transform-origin: center;
+            background-color: #E88BAA;
+        }
+
+        #noBtn {
+            background-color: #C99AAA;
+            position: relative;
+            z-index: 10;
+        }
+
+        .decoration {
+            position: fixed;
+            font-size: 35px;
+            pointer-events: none;
+        }
+
+        .flower1 {
+            top: 25px;
+            left: 30px;
+        }
+
+        .flower2 {
+            bottom: 25px;
+            right: 30px;
+        }
+
+        .ribbon1 {
+            top: 30px;
+            right: 35px;
+        }
+
+        .ribbon2 {
+            bottom: 30px;
+            left: 35px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="decoration flower1">🌸</div>
+    <div class="decoration flower2">🌷</div>
+    <div class="decoration ribbon1">🎀</div>
+    <div class="decoration ribbon2">♡</div>
+
+    <div class="container">
+
+        <h1>Haaii beebiii!!</h1>
+
+        <div class="heart">♥ ♥ ♥</div>
+
+        <p>Mahal mo ba'ko?</p>
+
+        <div class="buttons">
+
+            <a href="letter.html" class="button" id="yesBtn">
+                YES
+            </a>
+
+            <button class="button" id="noBtn" onclick="growYes()">
+                NO
+            </button>
+
+        </div>
+    </div>
+
+    <script>
+        let yesSize = 1;
+        let noClick = 0;
+
+        const noTexts = [
+            "lah?",
+            "...",
+            "sure ka na jan?",
+            "haha....",
+            "aray..",
+            "ouch naman",
+            "huhuhu",
+            "baka naman",
+        ];
+
+        function growYes() {
+            yesSize += 0.4;
+            noClick++;
+
+            const yesBtn = document.getElementById("yesBtn");
+            const noBtn = document.getElementById("noBtn");
+
+            // Make YES grow over NO
+            yesBtn.style.transform = `scale(${yesSize})`;
+
+            // Change NO text every click
+            noBtn.textContent =
+                noTexts[Math.min(noClick - 1, noTexts.length - 1)];
+
+            // Make NO smaller
+            let noSize = Math.max(0.6, 1 - noClick * 0.04);
+            noBtn.style.transform = `scale(${noSize})`;
+        }
+    </script>
+
+</body>
+</html>
